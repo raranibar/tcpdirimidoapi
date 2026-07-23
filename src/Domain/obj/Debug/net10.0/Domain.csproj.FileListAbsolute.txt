@@ -1,0 +1,11 @@
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\bin\Debug\net10.0\Domain.deps.json
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\bin\Debug\net10.0\Domain.dll
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\bin\Debug\net10.0\Domain.pdb
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\obj\Debug\net10.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\obj\Debug\net10.0\Domain.AssemblyInfoInputs.cache
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\obj\Debug\net10.0\Domain.AssemblyInfo.cs
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\obj\Debug\net10.0\Domain.csproj.CoreCompileInputs.cache
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\obj\Debug\net10.0\Domain.dll
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\obj\Debug\net10.0\refint\Domain.dll
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\obj\Debug\net10.0\Domain.pdb
+D:\source\tcp\version\v01\TcpDirimidoApi\src\Domain\obj\Debug\net10.0\ref\Domain.dll

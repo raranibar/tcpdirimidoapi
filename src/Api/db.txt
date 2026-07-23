@@ -1,0 +1,90 @@
+CREATE TYPE gender_type AS ENUM ('M', 'F');
+
+CREATE TABLE people (
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    second_last_name VARCHAR(100),
+    gender gender_type NOT NULL,
+    email CITEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ,
+    CONSTRAINT pk_people PRIMARY KEY (id),
+    CONSTRAINT uq_people_email UNIQUE (email)
+);
+
+CREATE TABLE users (
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    person_id BIGINT NOT NULL,
+    username CITEXT NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    failed_attempts SMALLINT NOT NULL DEFAULT 0,
+    last_login TIMESTAMPTZ,
+    locked_until TIMESTAMPTZ,
+    password_changed_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ,
+    CONSTRAINT pk_users PRIMARY KEY(id),
+    CONSTRAINT uq_users_username UNIQUE(username),
+    CONSTRAINT uq_users_person UNIQUE(person_id),
+    CONSTRAINT fk_users_people FOREIGN KEY(person_id) REFERENCES people(id) ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE roles (
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    name VARCHAR(80) NOT NULL,
+    code VARCHAR(40) NOT NULL,
+    description TEXT,
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ,
+    CONSTRAINT pk_roles PRIMARY KEY(id),
+    CONSTRAINT uq_roles_name UNIQUE(name),
+    CONSTRAINT uq_roles_code UNIQUE(code)
+);
+
+CREATE TABLE permissions(
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    code VARCHAR(80) NOT NULL,
+    description TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_permissions PRIMARY KEY(id),
+    CONSTRAINT uq_permissions_code UNIQUE(code)
+);
+
+
+CREATE TABLE role_permissions (
+    role_id BIGINT NOT NULL,
+    permission_id BIGINT NOT NULL,
+    assigned_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_role_permissions PRIMARY KEY(role_id, permission_id),
+    CONSTRAINT fk_rp_role FOREIGN KEY(role_id) REFERENCES roles(id) ON DELETE CASCADE,
+    CONSTRAINT fk_rp_permission FOREIGN KEY(permission_id) REFERENCES permissions(id)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE user_roles(
+    user_id BIGINT NOT NULL,
+    role_id BIGINT NOT NULL,
+    assigned_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_user_roles PRIMARY KEY(user_id, role_id),
+    CONSTRAINT fk_ur_user FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_ur_role FOREIGN KEY(role_id) REFERENCES roles(id) ON DELETE CASCADE
+);
+
+
+CREATE INDEX idx_people_last_name ON people(last_name);
+CREATE INDEX idx_people_second_last_name ON people(second_last_name);
+CREATE INDEX idx_people_first_name ON people(first_name);
+CREATE INDEX idx_users_enabled ON users(enabled);
+CREATE INDEX idx_roles_enabled ON roles(enabled);
+CREATE INDEX idx_users_last_login ON users(last_login);
+
+INSERT INTO roles (name,code,description) VALUES
+('Administrador','ADMIN','Administrador General'), 
+('Magistrado','MAGISTRATE','Magistrado del Tribunal'),
+('Secretario','SECRETARY','Secretario'),
+('Abogado','LAWYER','Abogado de Despacho'),
+('Recepcionista','RECEPTION','Recepción');
